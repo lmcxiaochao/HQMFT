@@ -1,0 +1,12 @@
+hardware:
+  vehicle_gpu: rtx4060
+  specs:
+    name: rtx4060
+    memory_gb: 8
+    cuda_cores: 3072
+    flops_tflops: 15.1
+    bandwidth_gbps: 272
+    compute_utilization: 0.7
+    clock_freq_ghz: 2.46
+  max_memory_gb: 7
+  max_latency_ms: 200

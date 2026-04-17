@@ -1,0 +1,38 @@
+experiment:
+  name: e2e_llama2_rtx4090
+  description: "End-to-end HQMFT: LLaMA-2-7B quantized on cloud, fine-tuned on RTX4090"
+
+model:
+  name: meta-llama/Llama-2-7b-hf
+  architecture: llama
+  num_layers: 32
+  hidden_size: 4096
+  intermediate_size: 11008
+  num_heads: 32
+  vocab_size: 32000
+
+hardware:
+  cloud_gpu: a100
+  vehicle_gpu: rtx4090
+  max_memory_gb: 20
+  max_latency_ms: 100
+
+quantization:
+  method: hqcs
+  default_bits: 4
+  key_channel_ratio: 0.05
+  candidate_bits: [2, 3, 4, 6, 8]
+  group_size: 128
+  calibration:
+    dataset: wikitext2
+    n_samples: 128
+    seq_len: 512
+
+fine_tuning:
+  method: zo_kc
+  task: rte
+  learning_rate: 1.0e-6
+  epsilon: 1.0e-3
+  num_epochs: 5
+  batch_size: 8
+  eval_every: 100

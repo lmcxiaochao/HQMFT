@@ -1,0 +1,10 @@
+hardware:
+  cloud_gpu: a100
+  specs:
+    name: a100
+    memory_gb: 40
+    cuda_cores: 6912
+    flops_tflops: 312.0
+    bandwidth_gbps: 2039
+    compute_utilization: 0.8
+    clock_freq_ghz: 1.41

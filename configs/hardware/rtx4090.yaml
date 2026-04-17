@@ -1,0 +1,12 @@
+hardware:
+  vehicle_gpu: rtx4090
+  specs:
+    name: rtx4090
+    memory_gb: 24
+    cuda_cores: 16384
+    flops_tflops: 82.6
+    bandwidth_gbps: 1008
+    compute_utilization: 0.7
+    clock_freq_ghz: 2.52
+  max_memory_gb: 20
+  max_latency_ms: 100

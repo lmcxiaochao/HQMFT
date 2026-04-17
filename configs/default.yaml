@@ -1,0 +1,54 @@
+seed: 42
+dtype: float16
+device: cuda
+
+model:
+  name: null
+  cache_dir: ./cache/models
+
+quantization:
+  method: hqcs
+  calibration:
+    dataset: wikitext2
+    n_samples: 128
+    seq_len: 512
+  default_bits: 4
+  group_size: 128
+  key_channel_ratio: 0.05
+  candidate_bits: [2, 3, 4, 6, 8]
+  sym_4bit_and_above: true
+  asym_below_4bit: true
+
+hardware:
+  vehicle_gpu: rtx4090
+  cloud_gpu: a100
+  max_memory_gb: null
+  max_latency_ms: null
+  compute_utilization: 0.7
+  batch_size: 1
+  input_seq_len: 512
+  output_seq_len: 512
+
+fine_tuning:
+  method: zo_kc
+  learning_rate: 1.0e-6
+  epsilon: 1.0e-3
+  num_epochs: 5
+  batch_size: 8
+  max_steps: null
+  eval_every: 100
+  warmup_steps: 0
+  task: rte
+
+evaluation:
+  ppl_datasets: [wikitext2]
+  zeroshot_datasets: [arc_easy, arc_challenge, boolq]
+  task_datasets: [rte, boolq, wic, copa]
+  ppl_seq_len: 2048
+
+logging:
+  log_dir: ./results/logs
+  save_dir: ./results/checkpoints
+  metrics_dir: ./results/metrics
+  figures_dir: ./results/figures
+  log_every: 10

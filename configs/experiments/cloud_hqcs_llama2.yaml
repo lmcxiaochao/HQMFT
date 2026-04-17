@@ -1,0 +1,29 @@
+experiment:
+  name: cloud_hqcs_llama2
+  description: "HQCS quantization of LLaMA-2-7B on cloud A100"
+
+model:
+  name: meta-llama/Llama-2-7b-hf
+  architecture: llama
+  num_layers: 32
+  hidden_size: 4096
+  intermediate_size: 11008
+  num_heads: 32
+  vocab_size: 32000
+
+hardware:
+  cloud_gpu: a100
+  vehicle_gpu: rtx4090
+  max_memory_gb: 20
+  max_latency_ms: 100
+
+quantization:
+  method: hqcs
+  default_bits: 4
+  key_channel_ratio: 0.05
+  candidate_bits: [2, 3, 4, 6, 8]
+  group_size: 128
+  calibration:
+    dataset: wikitext2
+    n_samples: 128
+    seq_len: 512

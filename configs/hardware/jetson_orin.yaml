@@ -1,0 +1,12 @@
+hardware:
+  vehicle_gpu: jetson_orin
+  specs:
+    name: jetson_orin_nx
+    memory_gb: 8
+    cuda_cores: 1024
+    flops_tflops: 5.3
+    bandwidth_gbps: 102.4
+    compute_utilization: 0.6
+    clock_freq_ghz: 2.7
+  max_memory_gb: 7
+  max_latency_ms: 300

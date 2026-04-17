@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  cloud:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile.cloud
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ../../data:/app/data
+      - ../../results:/app/results
+      - ../../cache:/app/cache
+    command: >
+      python3 run.py --mode cloud
+      --config configs/experiments/cloud_hqcs_llama2.yaml
+
+  vehicle:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile.vehicle
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ../../data:/app/data
+      - ../../results:/app/results
+      - ../../cache:/app/cache
+    depends_on:
+      - cloud
+    command: >
+      python3 run.py --mode vehicle
+      --config configs/experiments/vehicle_zokc_rte.yaml

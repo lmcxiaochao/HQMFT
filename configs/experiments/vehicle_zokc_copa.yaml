@@ -1,0 +1,27 @@
+experiment:
+  name: vehicle_zokc_copa
+  description: "ZO-KC fine-tuning on COPA task using quantized LLaMA-2-7B"
+
+model:
+  name: meta-llama/Llama-2-7b-hf
+  architecture: llama
+  num_layers: 32
+  hidden_size: 4096
+  num_heads: 32
+
+hardware:
+  vehicle_gpu: rtx4090
+  max_memory_gb: 20
+
+fine_tuning:
+  method: zo_kc
+  task: copa
+  learning_rate: 1.0e-6
+  epsilon: 1.0e-3
+  num_epochs: 5
+  batch_size: 8
+  max_steps: null
+  eval_every: 100
+
+checkpoint:
+  load_dir: ./results/checkpoints/cloud_hqcs_llama2

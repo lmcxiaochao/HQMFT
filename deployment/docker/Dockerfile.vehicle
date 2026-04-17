@@ -1,0 +1,15 @@
+FROM nvidia/cuda:12.4.0-runtime-ubuntu22.04
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    python3.10 python3-pip && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+COPY . .
+RUN pip3 install -e .
+
+CMD ["python3", "run.py", "--mode", "vehicle", "--config", "configs/experiments/vehicle_zokc_rte.yaml"]

@@ -1,0 +1,10 @@
+model:
+  name: facebook/opt-6.7b
+  architecture: opt
+  num_layers: 32
+  hidden_size: 4096
+  intermediate_size: 16384
+  num_heads: 32
+  vocab_size: 50272
+  learning_rate: 1.2e-4
+  model_size_gb: 13.4
