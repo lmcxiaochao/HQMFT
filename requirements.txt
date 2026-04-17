@@ -1,0 +1,38 @@
+# Core ML
+torch>=2.1.0
+transformers>=4.36.0
+tokenizers>=0.15.0
+accelerate>=0.25.0
+safetensors>=0.4.0
+
+# Quantization
+auto-gptq>=0.6.0
+optimum>=1.16.0
+
+# Datasets
+datasets>=2.16.0
+lm-eval>=0.4.0
+
+# Configuration
+omegaconf>=2.3.0
+pyyaml>=6.0
+
+# Numerics
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Logging & Tracking
+tqdm>=4.66.0
+
+# Visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# GPU Monitoring
+pynvml>=11.5.0
+psutil>=5.9.0
+
+# Utilities
+huggingface-hub>=0.20.0
+sentencepiece>=0.1.99
+protobuf>=3.20.0
